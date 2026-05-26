@@ -32,8 +32,10 @@ from oauth2client.service_account import ServiceAccountCredentials
 #  CONFIGURATION
 # ==============================================================================
 
-# NEW: DYNAMICALLY READ UP TO 10 API KEYS
 # This loop checks for MISTRAL_API_KEY_1, MISTRAL_API_KEY_2, ... up to 10.
+
+import pytesseract
+pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
 MISTRAL_API_KEYS = []
 
 # Try to load keys from Streamlit secrets or Environment Variables
@@ -130,7 +132,7 @@ def get_or_create_worksheet(client, sheet_name, subsheet_name):
 # Skills configuration for analysis
 SKILLS_TO_ASSESS = [
     'JavaScript', 'Python', 'Node', 'React', 'Java', 'Springboot', 'DSA',
-    'AI', 'ML', 'PHP', '.Net', 'Testing', 'AWS', 'Django', 'PowerBI', 'Tableau'
+    'AI', 'ML', 'PHP', '.Net', 'Testing', 'AWS', 'Django', 'PowerBI', 'Tableau', 'SQL'
 ]
 SKILL_COLUMNS = [f'{skill}_Probability' for skill in SKILLS_TO_ASSESS]
 
